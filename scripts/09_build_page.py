@@ -58,7 +58,7 @@ def stats():
     tiles = []
     b = S.get("basin", {})
     if b:
-        tiles.append((fmt(b.get("area_km2"), 1, " km²"), "basin above the Mānoa–Pālolo canal gauge"))
+        tiles.append((fmt(b.get("area_km2"), 1, " km²"), "drainage area at the canal gauge"))
     for key in EV:
         e = S.get(key, {})
         if e.get("basin_rain_mm") is not None:
@@ -66,9 +66,9 @@ def stats():
     for key in EV:
         f = S.get(key, {}).get("flood")
         if f:
-            tiles.append((f"{f['buildings_touched']:,}", f"buildings reached by ≥ 15 cm of modelled water, {EV[key]}"))
+            tiles.append((f"{f['buildings_touched']:,}", f"buildings with ≥ 15 cm of modelled water, {EV[key]}"))
     if S.get("runtime_s"):
-        tiles.append((f"{len(S['runtime_s'])}", "MRRpy runs on Google Colab"))
+        tiles.append((f"{len(S['runtime_s'])}", "MRRpy runs on Colab"))
     return "".join(f"<div class='stat'><div class='v'>{v}</div><div class='l'>{l}</div></div>" for v, l in tiles[:6])
 
 def adj_phrase():
@@ -87,7 +87,7 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mānoa Flood Lab · MRRpy on lidar terrain and radar rain</title>
+<title>2026 Mānoa Flood Model Results</title>
 <meta name="description" content="Distributed rainfall–runoff and 2D flood simulations of the March and August 2026 storms in Mānoa Valley, Oʻahu, with MRRpy, 1 m lidar and NOAA MRMS radar rain.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
@@ -97,11 +97,10 @@ page = f"""<!DOCTYPE html>
 <header class="hero">
   <div class="hero-media">{media("orbit_08", "Orbiting 3D view of lower Mānoa Valley with the modelled peak flood depth", "", controls=False)}</div>
   <div class="hero-text">
-    <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026 storms</p>
-    <h1>Mānoa Flood Lab</h1>
-    <p class="lede">Rain from NOAA radar, terrain from 1 m lidar, and the open-source <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> model:
-    how the two biggest storms of 2026 moved through Mānoa and Pālolo streams and spread over the streets of Mōʻiliʻili, checked against USGS gauges every five minutes.</p>
-    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#terrain">Terrain</a><a href="#sensitivity">What matters</a><a href="#reproduce">Reproduce</a></nav>
+    <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026</p>
+    <h1>2026 Mānoa Flood Model Results</h1>
+    <p class="lede">The two largest 2026 storms in Mānoa and Pālolo, simulated with <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> from NOAA radar rain and 1 m lidar terrain, and checked against 5-minute USGS stream gauges.</p>
+    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
   </div>
 </header>
 
@@ -109,92 +108,90 @@ page = f"""<!DOCTYPE html>
 <section class="stats">{stats()}</section>
 
 <section id="storms">
-  <h2>Two storms, seen by radar</h2>
-  <p>Woodlawn Drive gauge (USGS 16241600) recorded its highest flows of 2026 on the afternoon of 23 March and the morning of 16 August.
-  In March the Lyon Arboretum rain gauge was offline and the Pālolo gauge stopped reporting at the storm's peak, so the rain that fell on the valley is known only from radar.
-  The model runs on NOAA's MRMS rain (about 1 km) in two versions: as published (hourly, gauge-corrected Pass 2), and adjusted to the valley's own gauge, because the radar caught only {adj_text}.</p>
+  <h2>2026 storms seen by radar</h2>
+  <p>Woodlawn Drive (USGS 16241600) peaked on 23 March and 16 August. In March the Lyon Arboretum gauge was offline and the Pālolo gauge failed at the peak, so radar is the only rain record over the valley. Radar also read low: it caught {adj_text}. Each storm was run with the published MRMS rain and with MRMS scaled to the valley gauge.</p>
   <div class="grid2">
-  {media("rain_2026-03", "Radar rain over Oʻahu during the March 2026 storm with USGS hydrographs", "23–24 March 2026. NOAA MRMS radar-only rain every 15 minutes (left) and USGS 5-minute discharge at five gauges (right). Times in HST.")}
-  {media("rain_2026-08", "Radar rain over Oʻahu during the August 2026 storm with USGS hydrographs", "16 August 2026. Same layout. Lyon Arboretum logged 66 mm in one hour at the storm's peak.")}
+  {media("rain_2026-03", "Radar rain over Oʻahu during the March 2026 storm with USGS hydrographs", "23–24 March. Left: MRMS radar rain every 15 min. Right: USGS discharge at five gauges. Times in HST.")}
+  {media("rain_2026-08", "Radar rain over Oʻahu during the August 2026 storm with USGS hydrographs", "16 August. Lyon Arboretum recorded 66 mm in one hour at the peak.")}
   </div>
-  {img("fig_rain_totals.png", "Storm-total radar rain over Oʻahu and radar versus gauge scatter", "Storm totals from MRMS MultiSensor QPE (Pass 2), with the Mānoa–Pālolo basin outlined, and hourly radar pixels against the NWS HADS gauges that reported.", "wide")}
+  {img("fig_rain_totals.png", "Storm-total radar rain over Oʻahu and radar versus gauge scatter", "Storm totals (MRMS MultiSensor QPE, Pass 2) with the basin outlined. Right: hourly radar against the NWS HADS gauges.", "wide")}
 </section>
 
 <section id="model">
-  <h2>The model</h2>
-  <p>MRRpy traces the drainage network on the DEM, turns rain into runoff cell by cell, and routes it through every 10 m cell and channel to the canal gauge at Mōʻiliʻili, recording flow at each USGS gauge on the way.
-  Below Woodlawn Drive the routed flows feed a 2D local-inertial flood simulation on the 2 m lidar surface, where water can leave the channel, pond behind obstructions and run down streets.
-  No parameter was tuned to the observed flows.</p>
+  <h2>The Model: MRRpy</h2>
+  <p>MRRpy routes rain through every 10 m cell and channel to the canal gauge at Mōʻiliʻili and records flow at each USGS gauge. Below Woodlawn Drive, the routed flow drives a 2D flood simulation on 2 m lidar. No parameters were calibrated.</p>
   <ul class="facts">
-    <li><b>Terrain:</b> USGS 3DEP 1 m DEM from the 2023 QL1 lidar (HI_NOAAMauiOahu_2020_B20), averaged to 10 m for routing and 2 m for flood maps. The lidar does not reach the Koʻolau crest; that strip is filled from the 2013 USGS 10 m DEM.</li>
-    <li><b>Rain:</b> NOAA MRMS Hawaiʻi MultiSensor QPE Pass 2, read by MRRpy's <code>gridded</code> method. As published (hourly), and gauge-adjusted: each hour split into 15-minute steps with the radar's own 15-minute pattern, then scaled by one factor per storm, the in-valley gauge total over the radar total at that gauge.</li>
-    <li><b>Runoff:</b> SCS curve numbers from ESA WorldCover 2021 and SSURGO hydrologic soil groups (TR-55 table), at normal (AMC II) and wet (AMC III) antecedent conditions.</li>
-    <li><b>Routing:</b> semi-implicit diffusion wave, Manning's n from land cover, channels where the drainage area passes 0.25 km².</li>
-    <li><b>Flood map:</b> 2D simulation over 2.7 km × 3.1 km of lower Mānoa, Mōʻiliʻili and McCully, run through MRRpy by the SFINCS program on 8 m cells that keep the 2 m lidar ground in subgrid tables. The map shown for each storm is the run whose canal peak is closest to the USGS peak.</li>
+    <li><b>Terrain:</b> USGS 3DEP 1 m lidar DEM (2023), averaged to 10 m for routing and 2 m for flood maps. The Koʻolau crest, outside the lidar, is filled from the 2013 USGS 10 m DEM.</li>
+    <li><b>Rain:</b> NOAA MRMS Hawaiʻi MultiSensor QPE (Pass 2). The gauge-adjusted version splits each hour into 15-min steps using the radar's 15-min pattern, then scales by the gauge-to-radar ratio at the in-valley gauge.</li>
+    <li><b>Runoff:</b> SCS curve numbers from ESA WorldCover 2021 and SSURGO soil groups (TR-55), for normal (AMC II) and wet (AMC III) soil.</li>
+    <li><b>Routing:</b> semi-implicit diffusion wave; Manning's n from land cover; channels where drainage area exceeds 0.25 km².</li>
+    <li><b>Flood map:</b> SFINCS, run through MRRpy, over 2.7 × 3.1 km of lower Mānoa, Mōʻiliʻili and McCully (8 m cells with 2 m subgrid). Each storm's map uses the run whose canal peak is closest to observed.</li>
   </ul>
-  {img("fig_inputs.png", "Model inputs: lidar coverage, land cover, soil groups and curve numbers", f"Inputs on the 10 m grid. The basin covers {fmt(S['basin']['area_km2'], 1, ' km²')}, is {fmt(S['basin']['tree_pct'], 0, '%')} tree cover and {fmt(S['basin']['built_pct'], 0, '%')} built-up, with a mean curve number of {fmt(S['basin']['cn_mean'], 1)}.", "wide")}
+  {img("fig_inputs.png", "Model inputs: lidar coverage, land cover, soil groups and curve numbers", f"Inputs on the 10 m grid. Basin: {fmt(S['basin']['area_km2'], 1, ' km²')}, {fmt(S['basin']['tree_pct'], 0, '%')} tree cover, {fmt(S['basin']['built_pct'], 0, '%')} built-up, mean curve number {fmt(S['basin']['cn_mean'], 1)}.", "wide")}
 </section>
 
 <section id="hydrographs">
-  <h2>Does it get the flow right?</h2>
-  <p>Simulated flow at the five gauges against USGS 5-minute discharge. Nothing was calibrated. In August the radar as published, with wet soil, reproduces the canal hydrograph (Nash–Sutcliffe {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['nse']:.2f}, peak {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['sim_peak_m3s']:.0f} against {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['obs_peak_m3s']:.0f} m³/s). In March the radar as published misses most of the storm; adjusted to the Pālolo gauge it gets the timing and the Woodlawn peak but not the canal's, where the lower, urban part of the basin adds a sharp peak the model does not produce.</p>
-  {img("fig_hydrographs.png", "Observed and simulated hydrographs at five USGS gauges for both storms", "Top: basin-mean MRMS rain, with the gauge adjustment stacked on top. Below: USGS discharge (black) and MRRpy driven by radar as published (grey) and gauge-adjusted (red); each band spans normal (AMC II) to wet (AMC III) soil.", "wide")}
+  <h2>Simulated vs. observed flow</h2>
+  <p>August, published radar, wet soil: canal NSE {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['nse']:.2f}, peak {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['sim_peak_m3s']:.0f} m³/s against {S['2026-08']['sites']['16247100']['Radar as-is, AMC III']['obs_peak_m3s']:.0f} observed. March: published radar misses most of the storm. Gauge-adjusted radar matches the timing and the Woodlawn peak but underpredicts the canal, where the urban lower basin adds a sharp peak the model misses.</p>
+  {img("fig_hydrographs.png", "Observed and simulated hydrographs at five USGS gauges for both storms", "Top: basin-mean MRMS rain; light bars show the gauge adjustment. Below: USGS discharge (black), MRRpy with published radar (grey) and gauge-adjusted radar (red). Bands span normal (AMC II) to wet (AMC III) soil.", "wide")}
   {peak_table()}
-  <p class="note">USGS records have gaps at several peaks (Woodlawn stops at 74 m³/s on 16 August), so observed peaks there are lower bounds and the statistics use only the times with data. Ratio = simulated ÷ observed peak. Timing = simulated minus observed peak time. NSE = Nash–Sutcliffe efficiency over the run window. USGS data after 3 March 2026 are provisional.</p>
+  <p class="note">Several USGS records have gaps at the peak (Woodlawn stops at 74 m³/s on 16 August), so those observed peaks are lower bounds; statistics use only times with data. Ratio = simulated ÷ observed peak. Timing = simulated − observed peak time. NSE = Nash–Sutcliffe efficiency. 2026 USGS data are provisional.</p>
 </section>
 
 <section id="map">
-  <h2>Where the water went</h2>
-  <p>Peak depth and speed from the 2D simulation over lower Mānoa. Toggle layers in the top-right corner.</p>
+  <h2>Flood depth and extent</h2>
+  <p>Peak depth and speed from the 2D simulation. Switch layers in the top-right menu.</p>
   <div id="leaflet" role="application" aria-label="Interactive flood depth map"></div>
   <div class="grid2">
-  {media("flood_03", "Animation of the March 2026 flood spreading over lower Mānoa", "23–24 March 2026: the flood rising and draining, MRRpy 2D on 2 m lidar.")}
-  {media("flood_08", "Animation of the August 2026 flood spreading over lower Mānoa", "16 August 2026: the same area.")}
+  {media("flood_03", "Animation of the March 2026 flood spreading over lower Mānoa", "23–24 March: flood rising and draining (MRRpy's built-in animation).")}
+  {media("flood_08", "Animation of the August 2026 flood spreading over lower Mānoa", "16 August.")}
   </div>
-  {img("fig_flood_maps.png", "Peak flood depth maps for both storms with building footprints", "Deepest modelled water for each storm over lidar relief, with building footprints.", "wide")}
+  {img("fig_flood_maps.png", "Peak flood depth maps for both storms with building footprints", "Peak modelled depth over lidar relief, with building footprints.", "wide")}
 </section>
 
 <section id="terrain">
-  <h2>Why the lidar matters</h2>
-  {img("render3d_08.png", "3D view of lower Mānoa with modelled peak flood depth", "Lower Mānoa in 3D (2 m lidar, 1.6× vertical exaggeration) with the peak depth of the August flood.", "wide")}
-  {img("fig_dem_compare.png", "Flood maps from the lidar DEM and from the 2013 10 m DEM", "The same routed March flows spread on the 2 m lidar (left) and on the 2013 USGS 10 m DEM (middle). Right: the street-level relief the lidar resolves.", "wide")}
+  <h2>Lidar vs. 10 m DEM</h2>
+  {img("render3d_08.png", "3D view of lower Mānoa with modelled peak flood depth", "Lower Mānoa, 2 m lidar (1.6× vertical exaggeration), with August peak depth.", "wide")}
+  {img("fig_dem_compare.png", "Flood maps from the lidar DEM and from the 2013 10 m DEM", "Same March flows on 2 m lidar (left) and the 2013 USGS 10 m DEM (middle). Right: lidar relief near Woodlawn.", "wide")}
 </section>
 
 <section id="sensitivity">
-  <h2>What changes the answer</h2>
-  {img("fig_sensitivity.png", "Hydrographs for different rain sources and routing schemes", f"16 August 2026 at Woodlawn and the canal. Rain matters most: the Lyon Arboretum gauge applied to the whole basin, or the radar scaled up to it, roughly doubles the canal peak, because Lyon sits at the wet head of the valley. The routing scheme hardly matters on slopes this steep: the kinematic wave on an NVIDIA L4 (purple) lies on top of the implicit diffusion wave (grey) and ran in {S['runtime_s']['ev08_kinematic']/60:.0f} minutes instead of {S['runtime_s']['ev08_mrms_ii']/60:.0f}.", "wide")}
-  {media("whole_valley_08", "Water depth and discharge over the whole valley during the August storm", "Every cell of the DEM routed at once during the August storm (MRRpy whole-DEM mode, kinematic wave on an NVIDIA L4): water depth and river flow from the Koʻolau crest to Waikīkī.")}
+  <h2>Sensitivity: rain and routing</h2>
+  {img("fig_sensitivity.png", "Hydrographs for different rain sources and routing schemes", f"16 August at Woodlawn and the canal. Rain input matters most: applying the Lyon Arboretum gauge to the whole basin, or scaling radar to it, roughly doubles the canal peak, because Lyon sits at the wettest end of the valley. Routing scheme barely matters on these slopes: the GPU kinematic wave (purple) overlaps the implicit diffusion wave (grey) and ran in {S['runtime_s']['ev08_kinematic']/60:.0f} min instead of {S['runtime_s']['ev08_mrms_ii']/60:.0f}.", "wide")}
+  {media("whole_valley_08", "Water depth and discharge over the whole valley during the August storm", "August storm routed over the entire DEM (MRRpy whole-DEM mode, kinematic wave, NVIDIA L4): depth and discharge from the Koʻolau crest to Waikīkī.")}
 </section>
 
 <section id="limits">
   <h2>Limits</h2>
   <ul class="facts">
-    <li>No calibration. Curve numbers come from a land-cover map and a textbook table, not from Mānoa's soils in these storms.</li>
-    <li>MRMS is about 1 km; the 11 km² Woodlawn basin spans about a dozen pixels. Orographic rain on the upper ridges can be missed or misplaced.</li>
-    <li>Culverts, bridges and storm drains are not in the model; water that a drain would carry is drawn on the surface, and water blocked by a bridge too small for the DEM is not.</li>
-    <li>USGS discharge is provisional for 2026. The Woodlawn record stops at 74 m³/s while the 16 August flood was still rising, and its rating has been under revision since mid-August (qualifier RATINGDEV), so that peak is a lower bound.</li>
-    <li>Depths above a few metres occur only inside the stream channels (about 2,000 of 2.1 million map cells exceed 5 m; the deepest, 12 m, is on Pālolo Stream at 21.288 N, 157.808 W) where crossings are poorly represented in a bare-earth DEM. The maps cap the colour at 3 m.</li>
-    <li>Building counts are footprints with at least 15 cm of modelled water on or beside them, stream banks included; they are not damage estimates.</li>
-    <li>The flood maps are model results, not observations, and are not a hazard map.</li>
+    <li>No calibration. Curve numbers come from a land-cover map and the TR-55 table.</li>
+    <li>MRMS pixels are about 1 km (about a dozen over the 11 km² Woodlawn basin) and can miss orographic rain on the ridges.</li>
+    <li>Culverts, bridges and storm drains are not modelled.</li>
+    <li>2026 USGS data are provisional. The Woodlawn rating has been under revision since mid-August (RATINGDEV), and its 16 August record stops at 74 m³/s on the rise.</li>
+    <li>Depths over 5 m occur only in stream channels (about 2,000 of 2.1 million cells; maximum 12 m on Pālolo Stream at 21.288 N, 157.808 W), where crossings are poorly represented. Map colours cap at 3 m.</li>
+    <li>Building counts are footprints with ≥ 15 cm of modelled water on or next to them, stream banks included. They are not damage estimates.</li>
+    <li>These are model results, not observations or a hazard map.</li>
   </ul>
 </section>
 
 <section id="reproduce">
-  <h2>Reproduce it</h2>
-  <p>Everything uses public data and runs on Google Colab. Open <a href="https://colab.research.google.com/github/karensylee/MRRpy-HI/blob/main/notebooks/mrrpy_manoa_colab.ipynb"><code>notebooks/mrrpy_manoa_colab.ipynb</code> in Colab</a>, pick a GPU runtime with high RAM, and run the cells; scripts are in <code>scripts/</code>, numbered in run order.</p>
+  <h2>Reproduce</h2>
+  <p>All data are public. Open the <a href="https://colab.research.google.com/github/karensylee/MRRpy-HI/blob/main/notebooks/mrrpy_manoa_colab.ipynb">Colab notebook</a>, choose a GPU runtime with high RAM, and run all cells. Scripts in <code>scripts/</code> are numbered in run order.</p>
   <h3>Data</h3>
   <ul class="refs">
-    <li>USGS 3D Elevation Program, 1 m DEM, project HI_NOAAMauiOahu_2020_B20, and 1/3 arc-second DEM n22w158 (2013), via The National Map.</li>
-    <li>NOAA Multi-Radar/Multi-Sensor (MRMS) Hawaiʻi QPE, NOAA Open Data Dissemination on AWS (<code>noaa-mrms-pds</code>).</li>
-    <li>USGS Water Data, continuous discharge at 16238500, 16240500, 16241600, 16244000, 16247100.</li>
-    <li>NWS HADS rain gauges via the Iowa Environmental Mesonet.</li>
-    <li>ESA WorldCover 10 m 2021 v200; USDA-NRCS SSURGO via Soil Data Access; City and County of Honolulu Building Footprints.</li>
+    <li>USGS 3DEP 1 m DEM (HI_NOAAMauiOahu_2020_B20) and 1/3 arc-second DEM n22w158 (2013), The National Map.</li>
+    <li>NOAA MRMS Hawaiʻi QPE, NOAA Open Data Dissemination on AWS (<code>noaa-mrms-pds</code>).</li>
+    <li>USGS Water Data continuous discharge: 16238500, 16240500, 16241600, 16244000, 16247100.</li>
+    <li>NWS HADS rain gauges, Iowa Environmental Mesonet.</li>
+    <li>ESA WorldCover 10 m 2021 v200; USDA-NRCS SSURGO (Soil Data Access); City and County of Honolulu building footprints.</li>
   </ul>
   <h3>Software</h3>
   <p>Bhattarai, S., Pradhan, N. R., and Talchabhadel, R. (2026). <i>MRRpy: A modular Python model for distributed rainfall–runoff, flood routing, and inundation mapping</i> (version 1.1.1). <a href="https://github.com/SauravBhattarai19/MRRpy">github.com/SauravBhattarai19/MRRpy</a></p>
 </section>
 </main>
-<footer>Built with MRRpy 1.1.1 on Google Colab · <a href="https://github.com/karensylee/MRRpy-HI">source on GitHub</a> · Model results, not observations.</footer>
+<footer>MRRpy 1.1.1 on Google Colab · <a href="https://github.com/karensylee/MRRpy-HI">Source on GitHub</a>
+  <p class="lab">Part of the work of Qi Chen's <a href="https://smartremotesensing.org/">Smart Remote Sensing Lab</a>, Department of Geography and Environment, University of Hawaiʻi at Mānoa.</p>
+</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>

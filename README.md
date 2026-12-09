@@ -1,4 +1,4 @@
-# Mānoa Flood Lab
+# 2026 Mānoa Flood Model Results
 
 The 23–24 March and 16 August 2026 storms in Mānoa Valley, Oʻahu, simulated with
 [MRRpy](https://github.com/SauravBhattarai19/MRRpy) 1.1.1 on 1 m USGS 3DEP lidar terrain and NOAA MRMS radar

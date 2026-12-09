@@ -13,3 +13,4 @@ __pycache__/
 *.pyc
 runs/*/inundation/fine/
 runs/*/inundation/*.gif
+2026-*-*.txt
