@@ -1,0 +1,2 @@
+timestamp,run_tag,scheme,theta,runoff_source,sd_source,sd_max,ksat_scale,infiltration,impervious,rain_m3,input_m3,bc_inflow_m3,outflow_m3,storage_m3,error_m3,rel_error,runoff_ratio,dunne_m3,horton_m3,imperv_m3,dunne_frac,horton_frac,imperv_frac
+2026-12-09T10:40:41,,kinematic,1.0,scs_cn,manual,0.1,1.0,green_ampt,none,22027347.040,10751642.595,0.000,10664281.964,87360.632,2.140150e-07,1.990533e-14,0.4881,,,,,,

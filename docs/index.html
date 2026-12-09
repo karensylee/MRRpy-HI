@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mānoa Flood Lab · MRRpy on lidar terrain and radar rain</title>
+<meta name="description" content="Distributed rainfall–runoff and 2D flood simulations of the March and August 2026 storms in Mānoa Valley, Oʻahu, with MRRpy, 1 m lidar and NOAA MRMS radar rain.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 3C16 3 6 15 6 21a10 10 0 0 0 20 0C26 15 16 3 16 3z%22 fill=%22%231d6fb8%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-media"><figure><video src="assets/orbit_08.mp4" poster="assets/orbit_08.png" autoplay muted loop playsinline aria-label="Orbiting 3D view of lower Mānoa Valley with the modelled peak flood depth"></video><figcaption></figcaption></figure></div>
+  <div class="hero-text">
+    <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026 storms</p>
+    <h1>Mānoa Flood Lab</h1>
+    <p class="lede">Rain from NOAA radar, terrain from 1 m lidar, and the open-source <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> model:
+    how the two biggest storms of 2026 moved through Mānoa and Pālolo streams and spread over the streets of Mōʻiliʻili, checked against USGS gauges every five minutes.</p>
+    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#terrain">Terrain</a><a href="#sensitivity">What matters</a><a href="#reproduce">Reproduce</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="stats"><div class='stat'><div class='v'>24.6 km²</div><div class='l'>basin above the Mānoa–Pālolo canal gauge</div></div><div class='stat'><div class='v'>84 mm</div><div class='l'>basin-mean radar rain, 23–24 March 2026</div></div><div class='stat'><div class='v'>175 mm</div><div class='l'>basin-mean radar rain, 16 August 2026</div></div><div class='stat'><div class='v'>438</div><div class='l'>buildings reached by ≥ 15 cm of modelled water, 23–24 March 2026</div></div><div class='stat'><div class='v'>561</div><div class='l'>buildings reached by ≥ 15 cm of modelled water, 16 August 2026</div></div><div class='stat'><div class='v'>13</div><div class='l'>MRRpy runs on Google Colab</div></div></section>
+
+<section id="storms">
+  <h2>Two storms, seen by radar</h2>
+  <p>Woodlawn Drive gauge (USGS 16241600) recorded its highest flows of 2026 on the afternoon of 23 March and the morning of 16 August.
+  In March the Lyon Arboretum rain gauge was offline and the Pālolo gauge stopped reporting at the storm's peak, so the rain that fell on the valley is known only from radar.
+  The model runs on NOAA's MRMS rain (about 1 km) in two versions: as published (hourly, gauge-corrected Pass 2), and adjusted to the valley's own gauge, because the radar caught only 65% of the rain the Pālolo Fire Station gauge measured in March and 71% of the rain the Lyon Arboretum gauge measured in August.</p>
+  <div class="grid2">
+  <figure><video src="assets/rain_2026-03.mp4" autoplay muted loop playsinline controls aria-label="Radar rain over Oʻahu during the March 2026 storm with USGS hydrographs"></video><figcaption>23–24 March 2026. NOAA MRMS radar-only rain every 15 minutes (left) and USGS 5-minute discharge at five gauges (right). Times in HST.</figcaption></figure>
+  <figure><video src="assets/rain_2026-08.mp4" autoplay muted loop playsinline controls aria-label="Radar rain over Oʻahu during the August 2026 storm with USGS hydrographs"></video><figcaption>16 August 2026. Same layout. Lyon Arboretum logged 66 mm in one hour at the storm's peak.</figcaption></figure>
+  </div>
+  <figure class="wide"><a href="assets/fig_rain_totals.png"><img src="assets/fig_rain_totals.png" alt="Storm-total radar rain over Oʻahu and radar versus gauge scatter" loading="lazy" decoding="async"></a><figcaption>Storm totals from MRMS MultiSensor QPE (Pass 2), with the Mānoa–Pālolo basin outlined, and hourly radar pixels against the NWS HADS gauges that reported.</figcaption></figure>
+</section>
+
+<section id="model">
+  <h2>The model</h2>
+  <p>MRRpy traces the drainage network on the DEM, turns rain into runoff cell by cell, and routes it through every 10 m cell and channel to the canal gauge at Mōʻiliʻili, recording flow at each USGS gauge on the way.
+  Below Woodlawn Drive the routed flows feed a 2D local-inertial flood simulation on the 2 m lidar surface, where water can leave the channel, pond behind obstructions and run down streets.
+  No parameter was tuned to the observed flows.</p>
+  <ul class="facts">
+    <li><b>Terrain:</b> USGS 3DEP 1 m DEM from the 2023 QL1 lidar (HI_NOAAMauiOahu_2020_B20), averaged to 10 m for routing and 2 m for flood maps. The lidar does not reach the Koʻolau crest; that strip is filled from the 2013 USGS 10 m DEM.</li>
+    <li><b>Rain:</b> NOAA MRMS Hawaiʻi MultiSensor QPE Pass 2, read by MRRpy's <code>gridded</code> method. As published (hourly), and gauge-adjusted: each hour split into 15-minute steps with the radar's own 15-minute pattern, then scaled by one factor per storm, the in-valley gauge total over the radar total at that gauge.</li>
+    <li><b>Runoff:</b> SCS curve numbers from ESA WorldCover 2021 and SSURGO hydrologic soil groups (TR-55 table), at normal (AMC II) and wet (AMC III) antecedent conditions.</li>
+    <li><b>Routing:</b> semi-implicit diffusion wave, Manning's n from land cover, channels where the drainage area passes 0.25 km².</li>
+    <li><b>Flood map:</b> 2D simulation over 2.7 km × 3.1 km of lower Mānoa, Mōʻiliʻili and McCully, run through MRRpy by the SFINCS program on 8 m cells that keep the 2 m lidar ground in subgrid tables. The map shown for each storm is the run whose canal peak is closest to the USGS peak.</li>
+  </ul>
+  <figure class="wide"><a href="assets/fig_inputs.png"><img src="assets/fig_inputs.png" alt="Model inputs: lidar coverage, land cover, soil groups and curve numbers" loading="lazy" decoding="async"></a><figcaption>Inputs on the 10 m grid. The basin covers 24.6 km², is 71% tree cover and 21% built-up, with a mean curve number of 65.2.</figcaption></figure>
+</section>
+
+<section id="hydrographs">
+  <h2>Does it get the flow right?</h2>
+  <p>Simulated flow at the five gauges against USGS 5-minute discharge. Nothing was calibrated. In August the radar as published, with wet soil, reproduces the canal hydrograph (Nash–Sutcliffe 0.92, peak 183 against 171 m³/s). In March the radar as published misses most of the storm; adjusted to the Pālolo gauge it gets the timing and the Woodlawn peak but not the canal's, where the lower, urban part of the basin adds a sharp peak the model does not produce.</p>
+  <figure class="wide"><a href="assets/fig_hydrographs.png"><img src="assets/fig_hydrographs.png" alt="Observed and simulated hydrographs at five USGS gauges for both storms" loading="lazy" decoding="async"></a><figcaption>Top: basin-mean MRMS rain, with the gauge adjustment stacked on top. Below: USGS discharge (black) and MRRpy driven by radar as published (grey) and gauge-adjusted (red); each band spans normal (AMC II) to wet (AMC III) soil.</figcaption></figure>
+  <div class='tablewrap'><table><thead><tr><th>Storm</th><th>Gauge</th><th>Rain, soil wetness</th><th>Observed peak, m³/s</th><th>MRRpy peak, m³/s</th><th>Ratio</th><th>Timing, min</th><th>NSE</th></tr></thead><tbody><tr><td>23–24 March</td><td>Waihi<span class='muted'> · 16238500</span></td><td>adjusted radar, AMC II</td><td class='num'>22</td><td class='num'>18</td><td class='num'>0.85</td><td class='num'>10</td><td class='num'>0.57</td></tr><tr><td>23–24 March</td><td>Waihi<span class='muted'> · 16238500</span></td><td>adjusted radar, AMC III</td><td class='num'>22</td><td class='num'>30</td><td class='num'>1.42</td><td class='num'>10</td><td class='num'>-1.46</td></tr><tr><td>23–24 March</td><td>Waiakeakua<span class='muted'> · 16240500</span></td><td>adjusted radar, AMC II</td><td class='num'>31</td><td class='num'>31</td><td class='num'>1.02</td><td class='num'>13</td><td class='num'>0.77</td></tr><tr><td>23–24 March</td><td>Waiakeakua<span class='muted'> · 16240500</span></td><td>adjusted radar, AMC III</td><td class='num'>31</td><td class='num'>44</td><td class='num'>1.45</td><td class='num'>13</td><td class='num'>0.02</td></tr><tr><td>23–24 March</td><td>Mānoa at Woodlawn<span class='muted'> · 16241600</span></td><td>adjusted radar, AMC II</td><td class='num'>92</td><td class='num'>70</td><td class='num'>0.76</td><td class='num'>-15</td><td class='num'>0.66</td></tr><tr><td>23–24 March</td><td>Mānoa at Woodlawn<span class='muted'> · 16241600</span></td><td>adjusted radar, AMC III</td><td class='num'>92</td><td class='num'>102</td><td class='num'>1.12</td><td class='num'>-15</td><td class='num'>0.20</td></tr><tr><td>23–24 March</td><td>Pūkele<span class='muted'> · 16244000</span></td><td>adjusted radar, AMC II</td><td class='num'>25</td><td class='num'>25</td><td class='num'>0.97</td><td class='num'>50</td><td class='num'>0.72</td></tr><tr><td>23–24 March</td><td>Pūkele<span class='muted'> · 16244000</span></td><td>adjusted radar, AMC III</td><td class='num'>25</td><td class='num'>40</td><td class='num'>1.56</td><td class='num'>0</td><td class='num'>0.55</td></tr><tr><td>23–24 March</td><td>Mānoa–Pālolo canal<span class='muted'> · 16247100</span></td><td>adjusted radar, AMC II</td><td class='num'>264</td><td class='num'>120</td><td class='num'>0.45</td><td class='num'>5</td><td class='num'>0.66</td></tr><tr><td>23–24 March</td><td>Mānoa–Pālolo canal<span class='muted'> · 16247100</span></td><td>adjusted radar, AMC III</td><td class='num'>264</td><td class='num'>171</td><td class='num'>0.65</td><td class='num'>5</td><td class='num'>0.69</td></tr><tr><td>16 August</td><td>Waihi<span class='muted'> · 16238500</span></td><td>radar as-is, AMC II</td><td class='num'>14</td><td class='num'>18</td><td class='num'>1.31</td><td class='num'>5</td><td class='num'>0.38</td></tr><tr><td>16 August</td><td>Waihi<span class='muted'> · 16238500</span></td><td>radar as-is, AMC III</td><td class='num'>14</td><td class='num'>32</td><td class='num'>2.28</td><td class='num'>-5</td><td class='num'>-0.99</td></tr><tr><td>16 August</td><td>Waiakeakua<span class='muted'> · 16240500</span></td><td>radar as-is, AMC II</td><td class='num'>31</td><td class='num'>21</td><td class='num'>0.68</td><td class='num'>-2</td><td class='num'>0.79</td></tr><tr><td>16 August</td><td>Waiakeakua<span class='muted'> · 16240500</span></td><td>radar as-is, AMC III</td><td class='num'>31</td><td class='num'>32</td><td class='num'>1.04</td><td class='num'>-7</td><td class='num'>0.88</td></tr><tr><td>16 August</td><td>Mānoa at Woodlawn<span class='muted'> · 16241600</span></td><td>radar as-is, AMC II</td><td class='num'>74</td><td class='num'>65</td><td class='num'>0.88</td><td class='num'>75</td><td class='num'>0.54</td></tr><tr><td>16 August</td><td>Mānoa at Woodlawn<span class='muted'> · 16241600</span></td><td>radar as-is, AMC III</td><td class='num'>74</td><td class='num'>101</td><td class='num'>1.37</td><td class='num'>70</td><td class='num'>0.96</td></tr><tr><td>16 August</td><td>Pūkele<span class='muted'> · 16244000</span></td><td>radar as-is, AMC II</td><td class='num'>32</td><td class='num'>15</td><td class='num'>0.48</td><td class='num'>60</td><td class='num'>0.16</td></tr><tr><td>16 August</td><td>Pūkele<span class='muted'> · 16244000</span></td><td>radar as-is, AMC III</td><td class='num'>32</td><td class='num'>26</td><td class='num'>0.80</td><td class='num'>35</td><td class='num'>0.84</td></tr><tr><td>16 August</td><td>Mānoa–Pālolo canal<span class='muted'> · 16247100</span></td><td>radar as-is, AMC II</td><td class='num'>171</td><td class='num'>112</td><td class='num'>0.66</td><td class='num'>50</td><td class='num'>0.78</td></tr><tr><td>16 August</td><td>Mānoa–Pālolo canal<span class='muted'> · 16247100</span></td><td>radar as-is, AMC III</td><td class='num'>171</td><td class='num'>183</td><td class='num'>1.07</td><td class='num'>10</td><td class='num'>0.92</td></tr></tbody></table></div>
+  <p class="note">USGS records have gaps at several peaks (Woodlawn stops at 74 m³/s on 16 August), so observed peaks there are lower bounds and the statistics use only the times with data. Ratio = simulated ÷ observed peak. Timing = simulated minus observed peak time. NSE = Nash–Sutcliffe efficiency over the run window. USGS data after 3 March 2026 are provisional.</p>
+</section>
+
+<section id="map">
+  <h2>Where the water went</h2>
+  <p>Peak depth and speed from the 2D simulation over lower Mānoa. Toggle layers in the top-right corner.</p>
+  <div id="leaflet" role="application" aria-label="Interactive flood depth map"></div>
+  <div class="grid2">
+  <figure><video src="assets/flood_03.mp4" autoplay muted loop playsinline controls aria-label="Animation of the March 2026 flood spreading over lower Mānoa"></video><figcaption>23–24 March 2026: the flood rising and draining, MRRpy 2D on 2 m lidar.</figcaption></figure>
+  <figure><video src="assets/flood_08.mp4" autoplay muted loop playsinline controls aria-label="Animation of the August 2026 flood spreading over lower Mānoa"></video><figcaption>16 August 2026: the same area.</figcaption></figure>
+  </div>
+  <figure class="wide"><a href="assets/fig_flood_maps.png"><img src="assets/fig_flood_maps.png" alt="Peak flood depth maps for both storms with building footprints" loading="lazy" decoding="async"></a><figcaption>Deepest modelled water for each storm over lidar relief, with building footprints.</figcaption></figure>
+</section>
+
+<section id="terrain">
+  <h2>Why the lidar matters</h2>
+  <figure class="wide"><a href="assets/render3d_08.png"><img src="assets/render3d_08.png" alt="3D view of lower Mānoa with modelled peak flood depth" loading="lazy" decoding="async"></a><figcaption>Lower Mānoa in 3D (2 m lidar, 1.6× vertical exaggeration) with the peak depth of the August flood.</figcaption></figure>
+  <figure class="wide"><a href="assets/fig_dem_compare.png"><img src="assets/fig_dem_compare.png" alt="Flood maps from the lidar DEM and from the 2013 10 m DEM" loading="lazy" decoding="async"></a><figcaption>The same routed March flows spread on the 2 m lidar (left) and on the 2013 USGS 10 m DEM (middle). Right: the street-level relief the lidar resolves.</figcaption></figure>
+</section>
+
+<section id="sensitivity">
+  <h2>What changes the answer</h2>
+  <figure class="wide"><a href="assets/fig_sensitivity.png"><img src="assets/fig_sensitivity.png" alt="Hydrographs for different rain sources and routing schemes" loading="lazy" decoding="async"></a><figcaption>16 August 2026 at Woodlawn and the canal. Rain matters most: the Lyon Arboretum gauge applied to the whole basin, or the radar scaled up to it, roughly doubles the canal peak, because Lyon sits at the wet head of the valley. The routing scheme hardly matters on slopes this steep: the kinematic wave on an NVIDIA L4 (purple) lies on top of the implicit diffusion wave (grey) and ran in 6 minutes instead of 67.</figcaption></figure>
+  <figure><video src="assets/whole_valley_08.mp4" poster="assets/whole_valley_08.png" autoplay muted loop playsinline controls aria-label="Water depth and discharge over the whole valley during the August storm"></video><figcaption>Every cell of the DEM routed at once during the August storm (MRRpy whole-DEM mode, kinematic wave on an NVIDIA L4): water depth and river flow from the Koʻolau crest to Waikīkī.</figcaption></figure>
+</section>
+
+<section id="limits">
+  <h2>Limits</h2>
+  <ul class="facts">
+    <li>No calibration. Curve numbers come from a land-cover map and a textbook table, not from Mānoa's soils in these storms.</li>
+    <li>MRMS is about 1 km; the 11 km² Woodlawn basin spans about a dozen pixels. Orographic rain on the upper ridges can be missed or misplaced.</li>
+    <li>Culverts, bridges and storm drains are not in the model; water that a drain would carry is drawn on the surface, and water blocked by a bridge too small for the DEM is not.</li>
+    <li>USGS discharge is provisional for 2026. The Woodlawn record stops at 74 m³/s while the 16 August flood was still rising, and its rating has been under revision since mid-August (qualifier RATINGDEV), so that peak is a lower bound.</li>
+    <li>Depths above a few metres occur only inside the stream channels (about 2,000 of 2.1 million map cells exceed 5 m; the deepest, 12 m, is on Pālolo Stream at 21.288 N, 157.808 W) where crossings are poorly represented in a bare-earth DEM. The maps cap the colour at 3 m.</li>
+    <li>Building counts are footprints with at least 15 cm of modelled water on or beside them, stream banks included; they are not damage estimates.</li>
+    <li>The flood maps are model results, not observations, and are not a hazard map.</li>
+  </ul>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce it</h2>
+  <p>Everything uses public data and runs on Google Colab. Open <a href="https://colab.research.google.com/github/karensylee/MRRpy-HI/blob/main/notebooks/mrrpy_manoa_colab.ipynb"><code>notebooks/mrrpy_manoa_colab.ipynb</code> in Colab</a>, pick a GPU runtime with high RAM, and run the cells; scripts are in <code>scripts/</code>, numbered in run order.</p>
+  <h3>Data</h3>
+  <ul class="refs">
+    <li>USGS 3D Elevation Program, 1 m DEM, project HI_NOAAMauiOahu_2020_B20, and 1/3 arc-second DEM n22w158 (2013), via The National Map.</li>
+    <li>NOAA Multi-Radar/Multi-Sensor (MRMS) Hawaiʻi QPE, NOAA Open Data Dissemination on AWS (<code>noaa-mrms-pds</code>).</li>
+    <li>USGS Water Data, continuous discharge at 16238500, 16240500, 16241600, 16244000, 16247100.</li>
+    <li>NWS HADS rain gauges via the Iowa Environmental Mesonet.</li>
+    <li>ESA WorldCover 10 m 2021 v200; USDA-NRCS SSURGO via Soil Data Access; City and County of Honolulu Building Footprints.</li>
+  </ul>
+  <h3>Software</h3>
+  <p>Bhattarai, S., Pradhan, N. R., and Talchabhadel, R. (2026). <i>MRRpy: A modular Python model for distributed rainfall–runoff, flood routing, and inundation mapping</i> (version 1.1.1). <a href="https://github.com/SauravBhattarai19/MRRpy">github.com/SauravBhattarai19/MRRpy</a></p>
+</section>
+</main>
+<footer>Built with MRRpy 1.1.1 on Google Colab · <a href="https://github.com/karensylee/MRRpy-HI">source on GitHub</a> · Model results, not observations.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const LAYERS = {"depth_2026-03": {"url": "assets/web/depth_2026-03.png", "bounds": [[21.286598517371047, -157.82673410565147], [21.314699269869582, -157.80026992907608]], "vmin": 0, "vmax": 3}, "velocity_2026-03": {"url": "assets/web/velocity_2026-03.png", "bounds": [[21.286598517371047, -157.82673410565147], [21.314699269869582, -157.80026992907608]], "vmin": 0, "vmax": 4}, "depth_2026-08": {"url": "assets/web/depth_2026-08.png", "bounds": [[21.286598517371047, -157.82673410565147], [21.314699269869582, -157.80026992907608]], "vmin": 0, "vmax": 3}, "velocity_2026-08": {"url": "assets/web/velocity_2026-08.png", "bounds": [[21.286598517371047, -157.82673410565147], [21.314699269869582, -157.80026992907608]], "vmin": 0, "vmax": 4}, "curve_number": {"url": "assets/web/curve_number.png", "bounds": [[21.271257935651224, -157.85092760136416], [21.385778119139527, -157.746995658685]], "vmin": 30, "vmax": 98}};
+const map = L.map('leaflet', {scrollWheelZoom: false}).setView([21.300, -157.814], 15);
+const base = {
+  'Imagery': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Esri, Maxar, Earthstar Geographics'}),
+  'Light gray': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom: 16, attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}),
+  'Streets': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'})
+};
+base['Light gray'].addTo(map);
+const names = {depth_2026_03: 'Peak depth, 23–24 Mar 2026', 'depth_2026-03': 'Peak depth, 23–24 Mar 2026', 'depth_2026-08': 'Peak depth, 16 Aug 2026',
+  'velocity_2026-03': 'Peak speed, 23–24 Mar 2026', 'velocity_2026-08': 'Peak speed, 16 Aug 2026', curve_number: 'Curve number'};
+const over = {};
+let first = true;
+for (const [k, v] of Object.entries(LAYERS)) {
+  const lyr = L.imageOverlay(v.url, v.bounds, {opacity: 0.85});
+  over[names[k] || k] = lyr;
+  if (first && k.startsWith('depth')) { lyr.addTo(map); first = false; }
+}
+fetch('assets/web/watershed.geojson').then(r => r.json()).then(g => {
+  const shed = L.geoJSON(g, {style: {color: '#1f2933', weight: 2, fill: false}}); over['Basin outline'] = shed; shed.addTo(map);
+  L.control.layers(base, over, {collapsed: false}).addTo(map);
+});
+const legend = L.control({position: 'bottomleft'});
+legend.onAdd = () => { const d = L.DomUtil.create('div', 'legend'); d.innerHTML = '<b>Depth (m)</b><div class="ramp"></div><span>0</span><span style="float:right">3+</span>'; return d; };
+legend.addTo(map);
+</script>
+</body>
+</html>

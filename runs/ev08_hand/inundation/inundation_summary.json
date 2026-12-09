@@ -1,0 +1,32 @@
+{
+  "method": "hand",
+  "grid": "dem_2m.tif, 2 m",
+  "cell_size_m": 2.0,
+  "flooded_km2": 0.134792,
+  "max_depth_m": 3.1253130228873682,
+  "reaches": 72,
+  "reaches_beyond_table": 0,
+  "levels_km2": [
+    0.25,
+    2.5
+  ],
+  "area_bbox": [
+    -157.8265,
+    21.2868,
+    -157.8005,
+    21.3145
+  ],
+  "discharge_transfer": {
+    "river_cells_in_area": 18470,
+    "with_routed_flow": 18470,
+    "took_flow_from_downstream": 3314,
+    "without_flow": 0,
+    "area_ratio_median": 0.9949794531562979,
+    "area_ratio_p5_p95": [
+      0.05853037397764951,
+      1.0433344009682686
+    ],
+    "entering_rivers": 3,
+    "reason": "INUNDATION_DEM_PATH"
+  }
+}

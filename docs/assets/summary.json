@@ -1,0 +1,541 @@
+{
+ "basin": {
+  "area_km2": 24.64,
+  "cn_mean": 65.2,
+  "built_pct": 21.4,
+  "tree_pct": 70.8,
+  "lidar_pct": 96.6,
+  "relief_m": [
+   0.7,
+   941.3
+  ]
+ },
+ "2026-03": {
+  "adjust": {
+   "gauge": "PFSH1",
+   "gauge_mm": 66.3,
+   "mrms_mm": 43.0,
+   "factor": 1.542
+  },
+  "basin_rain_mm": 83.5,
+  "max_hour_mm": 21.1,
+  "sites": {
+   "16238500": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 21.5,
+     "sim_peak_m3s": 4.6,
+     "peak_lag_min": 50,
+     "nse": 0.07
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 21.5,
+     "sim_peak_m3s": 9.5,
+     "peak_lag_min": 45,
+     "nse": 0.44
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 21.5,
+     "sim_peak_m3s": 18.3,
+     "peak_lag_min": 10,
+     "nse": 0.57
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 21.5,
+     "sim_peak_m3s": 30.5,
+     "peak_lag_min": 10,
+     "nse": -1.46
+    }
+   },
+   "16240500": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 7.4,
+     "peak_lag_min": 48,
+     "nse": 0.31
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 13.4,
+     "peak_lag_min": 43,
+     "nse": 0.63
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 31.1,
+     "peak_lag_min": 13,
+     "nse": 0.77
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 44.4,
+     "peak_lag_min": 13,
+     "nse": 0.02
+    }
+   },
+   "16241600": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 91.5,
+     "sim_peak_m3s": 20.0,
+     "peak_lag_min": 20,
+     "nse": 0.27
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 91.5,
+     "sim_peak_m3s": 35.8,
+     "peak_lag_min": 15,
+     "nse": 0.61
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 91.5,
+     "sim_peak_m3s": 69.7,
+     "peak_lag_min": -15,
+     "nse": 0.66
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 91.5,
+     "sim_peak_m3s": 102.3,
+     "peak_lag_min": -15,
+     "nse": 0.2
+    }
+   },
+   "16244000": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 25.4,
+     "sim_peak_m3s": 7.5,
+     "peak_lag_min": 80,
+     "nse": 0.04
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 25.4,
+     "sim_peak_m3s": 13.9,
+     "peak_lag_min": 65,
+     "nse": 0.49
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 25.4,
+     "sim_peak_m3s": 24.7,
+     "peak_lag_min": 50,
+     "nse": 0.72
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 25.4,
+     "sim_peak_m3s": 39.5,
+     "peak_lag_min": 0,
+     "nse": 0.55
+    }
+   },
+   "16247100": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 263.9,
+     "sim_peak_m3s": 38.5,
+     "peak_lag_min": 35,
+     "nse": 0.22
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 263.9,
+     "sim_peak_m3s": 68.4,
+     "peak_lag_min": -15,
+     "nse": 0.52
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 263.9,
+     "sim_peak_m3s": 119.7,
+     "peak_lag_min": 5,
+     "nse": 0.66
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 263.9,
+     "sim_peak_m3s": 171.4,
+     "peak_lag_min": 5,
+     "nse": 0.69
+    }
+   }
+  },
+  "mrms_vs_gauge": {
+   "LULH1": 1.02,
+   "MAUH1": 0.95,
+   "PFSH1": 0.65,
+   "STVH1": 0.78
+  },
+  "flood": {
+   "run": "ev03_adj_iii",
+   "wet_area_km2": 0.241,
+   "max_depth_m": 11.95,
+   "buildings_touched": 438,
+   "buildings_in_box": 6129,
+   "mrrpy_summary": {
+    "method": "sfincs",
+    "grid": "dem_2m.tif, 2 m (SFINCS)",
+    "cell_size_m": 2.0,
+    "cells": 2102745,
+    "sfincs_cell_size_m": 8.0,
+    "sfincs_cells": 131967,
+    "subgrid": true,
+    "sfincs_program": "/root/.local/share/MRRpy/sfincs/v2.5.0_Hautacam_release-cpu/bin/sfincs",
+    "graphics_card_build": false,
+    "area_km2": 8.411,
+    "flooded_km2": 0.395664,
+    "max_depth_m": 11.953804706489557,
+    "max_speed_m_s": 13.822986602783203,
+    "simulated_hours": [
+     9.58,
+     48.0
+    ],
+    "rivers_filled_hours": 24.0,
+    "rivers_entering": 9,
+    "outflow_cells": 1051,
+    "water_in_hm3": 1.906872205866764,
+    "water_held_at_start_hm3": 0.0023404711918724634,
+    "water_held_at_end_hm3": 0.007980406371536887,
+    "water_out_hm3": 1.9012322706870997,
+    "sfincs_seconds": 407.1,
+    "seconds": 419.3,
+    "water_against_edge": [],
+    "area_bbox": [
+     -157.8265,
+     21.2868,
+     -157.8005,
+     21.3145
+    ],
+    "discharge_transfer": {
+     "river_cells_in_area": 18470,
+     "with_routed_flow": 18470,
+     "took_flow_from_downstream": 3314,
+     "without_flow": 0,
+     "area_ratio_median": 0.9949794531562979,
+     "area_ratio_p5_p95": [
+      0.05853037397764951,
+      1.0433344009682686
+     ],
+     "entering_rivers": 3,
+     "reason": "INUNDATION_DEM_PATH"
+    }
+   }
+  }
+ },
+ "2026-08": {
+  "adjust": {
+   "gauge": "MNLH1",
+   "gauge_mm": 301.8,
+   "mrms_mm": 213.9,
+   "factor": 1.411
+  },
+  "basin_rain_mm": 174.8,
+  "max_hour_mm": 40.5,
+  "sites": {
+   "16238500": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 14.0,
+     "sim_peak_m3s": 18.3,
+     "peak_lag_min": 5,
+     "nse": 0.38
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 14.0,
+     "sim_peak_m3s": 31.9,
+     "peak_lag_min": -5,
+     "nse": -0.99
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 14.0,
+     "sim_peak_m3s": 37.2,
+     "peak_lag_min": -45,
+     "nse": -1.32
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 14.0,
+     "sim_peak_m3s": 58.5,
+     "peak_lag_min": -50,
+     "nse": -5.03
+    }
+   },
+   "16240500": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 20.9,
+     "peak_lag_min": -2,
+     "nse": 0.79
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 31.9,
+     "peak_lag_min": -7,
+     "nse": 0.88
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 39.7,
+     "peak_lag_min": -57,
+     "nse": 0.66
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 30.6,
+     "sim_peak_m3s": 59.9,
+     "peak_lag_min": -62,
+     "nse": -0.53
+    }
+   },
+   "16241600": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 74.2,
+     "sim_peak_m3s": 65.2,
+     "peak_lag_min": 75,
+     "nse": 0.54
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 74.2,
+     "sim_peak_m3s": 101.4,
+     "peak_lag_min": 70,
+     "nse": 0.96
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 74.2,
+     "sim_peak_m3s": 139.0,
+     "peak_lag_min": 20,
+     "nse": 0.71
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 74.2,
+     "sim_peak_m3s": 203.3,
+     "peak_lag_min": 20,
+     "nse": -2.57
+    }
+   },
+   "16244000": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 31.7,
+     "sim_peak_m3s": 15.2,
+     "peak_lag_min": 60,
+     "nse": 0.16
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 31.7,
+     "sim_peak_m3s": 25.5,
+     "peak_lag_min": 35,
+     "nse": 0.84
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 31.7,
+     "sim_peak_m3s": 33.8,
+     "peak_lag_min": -5,
+     "nse": 0.92
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 31.7,
+     "sim_peak_m3s": 54.4,
+     "peak_lag_min": -5,
+     "nse": 0.32
+    }
+   },
+   "16247100": {
+    "Radar as-is, AMC II": {
+     "obs_peak_m3s": 171.0,
+     "sim_peak_m3s": 112.4,
+     "peak_lag_min": 50,
+     "nse": 0.78
+    },
+    "Radar as-is, AMC III": {
+     "obs_peak_m3s": 171.0,
+     "sim_peak_m3s": 183.3,
+     "peak_lag_min": 10,
+     "nse": 0.92
+    },
+    "Radar, gauge-adjusted 15-min, AMC II": {
+     "obs_peak_m3s": 171.0,
+     "sim_peak_m3s": 260.3,
+     "peak_lag_min": -15,
+     "nse": 0.65
+    },
+    "Radar, gauge-adjusted 15-min, AMC III": {
+     "obs_peak_m3s": 171.0,
+     "sim_peak_m3s": 377.2,
+     "peak_lag_min": -10,
+     "nse": -0.38
+    }
+   }
+  },
+  "mrms_vs_gauge": {
+   "LULH1": 0.84,
+   "MAUH1": 0.79,
+   "MNLH1": 0.71,
+   "STVH1": 0.91
+  },
+  "flood": {
+   "run": "ev08_mrms_iii",
+   "wet_area_km2": 0.333,
+   "max_depth_m": 11.65,
+   "buildings_touched": 561,
+   "buildings_in_box": 6129,
+   "mrrpy_summary": {
+    "method": "sfincs",
+    "grid": "dem_2m.tif, 2 m (SFINCS)",
+    "cell_size_m": 2.0,
+    "cells": 2102745,
+    "sfincs_cell_size_m": 8.0,
+    "sfincs_cells": 131967,
+    "subgrid": true,
+    "sfincs_program": "/root/.local/share/MRRpy/sfincs/v2.5.0_Hautacam_release-cpu/bin/sfincs",
+    "graphics_card_build": false,
+    "area_km2": 8.411,
+    "flooded_km2": 0.527192,
+    "max_depth_m": 11.650284503852838,
+    "max_speed_m_s": 12.313651084899902,
+    "simulated_hours": [
+     0.08,
+     36.0
+    ],
+    "rivers_filled_hours": 24.0,
+    "rivers_entering": 9,
+    "outflow_cells": 1051,
+    "water_in_hm3": 3.4024704277007563,
+    "water_held_at_start_hm3": 4.122310568115286e-06,
+    "water_held_at_end_hm3": 0.016704818981458452,
+    "water_out_hm3": 3.385769731029866,
+    "sfincs_seconds": 1954.1,
+    "seconds": 1968.7,
+    "water_against_edge": [],
+    "area_bbox": [
+     -157.8265,
+     21.2868,
+     -157.8005,
+     21.3145
+    ],
+    "discharge_transfer": {
+     "river_cells_in_area": 18470,
+     "with_routed_flow": 18470,
+     "took_flow_from_downstream": 3314,
+     "without_flow": 0,
+     "area_ratio_median": 0.9949794531562979,
+     "area_ratio_p5_p95": [
+      0.05853037397764951,
+      1.0433344009682686
+     ],
+     "entering_rivers": 3,
+     "reason": "INUNDATION_DEM_PATH"
+    }
+   }
+  }
+ },
+ "mrms_pooled_ratio": 0.81,
+ "chosen_runs": {
+  "2026-03": "ev03_adj_iii",
+  "2026-08": "ev08_mrms_iii"
+ },
+ "dem_compare": {
+  "2023 lidar, 2 m": 0.241,
+  "2013 USGS DEM, 10 m": 0.315
+ },
+ "sensitivity": {
+  "Radar as-is, implicit diffusive": {
+   "16241600": 65.2,
+   "16247100": 112.4
+  },
+  "Radar gauge-adjusted 15-min": {
+   "16241600": 139.0,
+   "16247100": 260.3
+  },
+  "Lyon gauge rain everywhere": {
+   "16241600": 151.1,
+   "16247100": 357.6
+  },
+  "MRMS rain, kinematic wave on GPU": {
+   "16241600": 65.3,
+   "16247100": 112.5
+  }
+ },
+ "runtime_s": {
+  "ev03_adj_ii": 740.6,
+  "ev03_adj_iii": 632.8,
+  "ev03_mrms_ii": 2232.7,
+  "ev03_mrms_iii": 2403.4,
+  "ev03_ned_flood": 764.1,
+  "ev08_adj_ii": 995.7,
+  "ev08_adj_iii": 967.6,
+  "ev08_hand": 4028.8,
+  "ev08_kinematic": 331.9,
+  "ev08_lyon_ii": 4125.5,
+  "ev08_mrms_ii": 4028.8,
+  "ev08_mrms_iii": 2280.8,
+  "whole_ev08": 1286.0
+ },
+ "mass_balance": {
+  "ev03_adj_ii": {
+   "rain_m3": 3236861.261,
+   "outflow_m3": 1156945.395,
+   "rel_error": -5.18152e-05,
+   "runoff_ratio": 0.358
+  },
+  "ev03_adj_iii": {
+   "rain_m3": 3246342.822,
+   "outflow_m3": 1949662.042,
+   "rel_error": -2.600964e-05,
+   "runoff_ratio": 0.6012
+  },
+  "ev03_mrms_ii": {
+   "rain_m3": 2098089.664,
+   "outflow_m3": 489923.618,
+   "rel_error": -0.0001298756,
+   "runoff_ratio": 0.2345
+  },
+  "ev03_mrms_iii": {
+   "rain_m3": 2105610.988,
+   "outflow_m3": 1012536.572,
+   "rel_error": -4.848511e-05,
+   "runoff_ratio": 0.4819
+  },
+  "ev03_ned_flood": {
+   "rain_m3": 3246342.822,
+   "outflow_m3": 1949662.042,
+   "rel_error": -2.600964e-05,
+   "runoff_ratio": 0.6012
+  },
+  "ev08_adj_ii": {
+   "rain_m3": 6139218.385,
+   "outflow_m3": 3303862.825,
+   "rel_error": -7.908955e-06,
+   "runoff_ratio": 0.5391
+  },
+  "ev08_adj_iii": {
+   "rain_m3": 6142253.155,
+   "outflow_m3": 4557416.893,
+   "rel_error": -3.768628e-06,
+   "runoff_ratio": 0.7429
+  },
+  "ev08_hand": {
+   "rain_m3": 4355210.348,
+   "outflow_m3": 1913676.153,
+   "rel_error": -1.502092e-05,
+   "runoff_ratio": 0.4411
+  },
+  "ev08_kinematic": {
+   "rain_m3": 4356621.589,
+   "outflow_m3": 1914036.489,
+   "rel_error": -5.259491e-15,
+   "runoff_ratio": 0.4412
+  },
+  "ev08_lyon_ii": {
+   "rain_m3": 7421855.207,
+   "outflow_m3": 4456803.522,
+   "rel_error": -3.839364e-06,
+   "runoff_ratio": 0.6012
+  },
+  "ev08_mrms_ii": {
+   "rain_m3": 4355210.348,
+   "outflow_m3": 1913676.153,
+   "rel_error": -1.502092e-05,
+   "runoff_ratio": 0.4411
+  },
+  "ev08_mrms_iii": {
+   "rain_m3": 4353728.344,
+   "outflow_m3": 2906043.915,
+   "rel_error": -7.139227e-06,
+   "runoff_ratio": 0.6692
+  },
+  "whole_ev08": {
+   "rain_m3": 22027347.04,
+   "outflow_m3": 10664281.964,
+   "rel_error": 1.990533e-14,
+   "runoff_ratio": 0.4881
+  }
+ }
+}

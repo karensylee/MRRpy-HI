@@ -1,0 +1,11 @@
+kind,lat,lon,drainage_km2,peak_m3s,cells
+river entering the area,21.31454,-157.80583,9.511,125.405,6
+river entering the area,21.29129,-157.80047,7.626,79.452,9
+river entering the area,21.31454,-157.80458,1.337,18.813,1
+river entering the area,21.29393,-157.80045,0.818,8.47,9
+river entering the area,21.28742,-157.8005,0.707,7.265,9
+river entering the area,21.31459,-157.81233,0.679,8.483,1
+river entering the area,21.31452,-157.80292,0.612,8.648,2
+river entering the area,21.31452,-157.80269,0.611,8.634,2
+river entering the area,21.31315,-157.80029,0.281,4.008,1
+local inflow (land inside the area),,,,52.565,891

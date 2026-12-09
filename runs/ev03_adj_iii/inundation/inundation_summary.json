@@ -1,0 +1,48 @@
+{
+  "method": "sfincs",
+  "grid": "dem_2m.tif, 2 m (SFINCS)",
+  "cell_size_m": 2.0,
+  "cells": 2102745,
+  "sfincs_cell_size_m": 8.0,
+  "sfincs_cells": 131967,
+  "subgrid": true,
+  "sfincs_program": "/root/.local/share/MRRpy/sfincs/v2.5.0_Hautacam_release-cpu/bin/sfincs",
+  "graphics_card_build": false,
+  "area_km2": 8.411,
+  "flooded_km2": 0.395664,
+  "max_depth_m": 11.953804706489557,
+  "max_speed_m_s": 13.822986602783203,
+  "simulated_hours": [
+    9.58,
+    48.0
+  ],
+  "rivers_filled_hours": 24.0,
+  "rivers_entering": 9,
+  "outflow_cells": 1051,
+  "water_in_hm3": 1.906872205866764,
+  "water_held_at_start_hm3": 0.0023404711918724634,
+  "water_held_at_end_hm3": 0.007980406371536887,
+  "water_out_hm3": 1.9012322706870997,
+  "sfincs_seconds": 407.1,
+  "seconds": 419.3,
+  "water_against_edge": [],
+  "area_bbox": [
+    -157.8265,
+    21.2868,
+    -157.8005,
+    21.3145
+  ],
+  "discharge_transfer": {
+    "river_cells_in_area": 18470,
+    "with_routed_flow": 18470,
+    "took_flow_from_downstream": 3314,
+    "without_flow": 0,
+    "area_ratio_median": 0.9949794531562979,
+    "area_ratio_p5_p95": [
+      0.05853037397764951,
+      1.0433344009682686
+    ],
+    "entering_rivers": 3,
+    "reason": "INUNDATION_DEM_PATH"
+  }
+}

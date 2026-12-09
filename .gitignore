@@ -1,0 +1,15 @@
+# rebuilt by the scripts
+data/raw/
+data/rain/
+data/*.tif
+data/*.gpkg
+data/obs/hads_2026.csv
+runs/*/fields/
+runs/*/inundation/sfincs/
+runs/*/inundation/*.npz
+runs/*/*.tif
+media_gifs/
+__pycache__/
+*.pyc
+runs/*/inundation/fine/
+runs/*/inundation/*.gif
