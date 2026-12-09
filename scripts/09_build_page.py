@@ -95,7 +95,7 @@ page = f"""<!DOCTYPE html>
 </head>
 <body>
 <header class="hero">
-  <div class="hero-media">{media("orbit_08", "Orbiting 3D view of lower Mānoa Valley with the modelled peak flood depth", "", controls=False)}</div>
+  <div class="hero-media">{media("orbit_flood_08", "Orbiting 3D view of lower Mānoa Valley as the modelled 16 August 2026 flood rises and drains, with USGS gauge locations", "", controls=False)}</div>
   <div class="hero-text">
     <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026</p>
     <h1>2026 Mānoa Flood Model Results</h1>
