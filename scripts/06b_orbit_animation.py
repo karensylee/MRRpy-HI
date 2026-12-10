@@ -87,9 +87,9 @@ p.add_mesh(ground, scalars="elev", cmap=LAND, clim=(0, 600), show_scalar_bar=Fal
 set_water(h0)
 p.add_mesh(water, scalars="depth", cmap=WATER, clim=(0, 3), nan_opacity=0.0, opacity=0.97, smooth_shading=True,
            specular=0.6, specular_power=40, show_scalar_bar=False)
-p.add_scalar_bar(title="", n_labels=4, fmt="%.0f", color="white", vertical=True, position_x=0.915,
-                 position_y=0.52, height=0.36, width=0.03, label_font_size=13)
-p.add_text("Flood depth (m)", position=(W - 175, int(H * 0.935)), font_size=11, color="white")
+p.add_scalar_bar(title="", n_labels=4, fmt="%.0f m", color="white", vertical=True, position_x=0.90,
+                 position_y=0.36, height=0.32, width=0.025, label_font_size=13)
+p.add_text("Flood depth", position=(W - 150, int(H * 0.73)), font_size=11, color="white")
 
 # gauges: small markers on the ground, small labels
 interp = lambda lon, lat: tf.transform(lon, lat)
@@ -109,7 +109,12 @@ p.add_points(np.array(mk), color="#ffd166", point_size=9, render_points_as_spher
 p.add_point_labels(np.array(lab_pts), labs, font_size=11, text_color="white", shape=None, show_points=False,
                    always_visible=True, font_family="arial")
 
-clock = p.add_text("", position="lower_left", font_size=11, color="white", shadow=True)
+clock = p.add_text(" ", position=(14, H - 66), font_size=11, color="white")
+clock.GetTextProperty().SetBackgroundColor(0, 0, 0)
+clock.GetTextProperty().SetBackgroundOpacity(0.55)
+def stamp(hrs):
+    hst = t_start + pd.Timedelta(hours=hrs) - pd.Timedelta(hours=10)
+    clock.SetInput(f" {hst:%d %b %Y  %H:%M} HST  ·  model hour {hrs:4.1f} \n Modelled flow at the canal: {q_at(hrs):.0f} m³/s ")
 cx, cy = 0.0, -0.12 * (Y.max() - Y.min())
 R = 0.82 * max(X.max() - X.min(), Y.max() - Y.min())
 def cam(theta, elev=0.5):
@@ -119,15 +124,13 @@ out = FIG / "orbit_flood_08.mp4"
 p.open_movie(str(out), framerate=FPS, quality=8)
 for k, (th, hrs) in enumerate(zip(np.linspace(np.deg2rad(-150), np.deg2rad(-40), N), np.linspace(h0, h1, N))):
     set_water(hrs)
-    hst = t_start + pd.Timedelta(hours=hrs) - pd.Timedelta(hours=10)
-    clock.SetText(0, f"{hst:%d %b %Y  %H:%M} HST\nModelled flow at the canal: {q_at(hrs):.0f} m³/s")
+    stamp(hrs)
     p.camera_position = cam(th)
     p.write_frame()
     if k % 60 == 0:
         print(k, f"{hrs:.1f} h", flush=True)
 p.camera_position = cam(np.deg2rad(-110)); set_water(15.8)
-hst = t_start + pd.Timedelta(hours=15.8) - pd.Timedelta(hours=10)
-clock.SetText(0, f"{hst:%d %b %Y  %H:%M} HST\nModelled flow at the canal: {q_at(15.8):.0f} m³/s")
+stamp(15.8)
 p.render()
 p.screenshot(str(FIG / "orbit_flood_08.png"))
 p.close()

@@ -80,6 +80,15 @@ def adj_phrase():
     return " and ".join(parts) or "part of the rain the gauges measured"
 adj_text = adj_phrase()
 
+renders_section = (f"""<section id="renders">
+  <h2>3D flood renders (Blender)</h2>
+  <p>The modelled flood on 4 m terrain, rendered in Blender (Cycles) on Colab A100 GPUs. Vertical exaggeration 1.2×.</p>
+  <div class="grid2">
+  {media("blender_03", "Blender render of the modelled March 2026 flood in lower Mānoa", "23–24 March: model hours 28–46.")}
+  {media("blender_08", "Blender render of the modelled August 2026 flood in lower Mānoa", "16 August: model hours 12–30.")}
+  </div>
+</section>""" if has("blender_03.mp4") or has("blender_08.mp4") else "")
+
 layers = json.loads((A / "web" / "layers.json").read_text()) if has("web/layers.json") else {}
 
 page = f"""<!DOCTYPE html>
@@ -100,7 +109,7 @@ page = f"""<!DOCTYPE html>
     <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026</p>
     <h1>2026 Mānoa Flood Model Results</h1>
     <p class="lede">The two largest 2026 storms in Mānoa and Pālolo, simulated with <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> from NOAA radar rain and 1 m lidar terrain, and checked against 5-minute USGS stream gauges.</p>
-    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
+    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a>{"<a href=\"#renders\">3D renders</a>" if renders_section else ""}<a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
   </div>
 </header>
 
@@ -148,6 +157,8 @@ page = f"""<!DOCTYPE html>
   </div>
   {img("fig_flood_maps.png", "Peak flood depth maps for both storms with building footprints", "Peak modelled depth over lidar relief, with building footprints.", "wide")}
 </section>
+
+{renders_section}
 
 <section id="terrain">
   <h2>Lidar vs. 10 m DEM</h2>
