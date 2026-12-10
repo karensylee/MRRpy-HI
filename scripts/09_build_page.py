@@ -82,7 +82,7 @@ adj_text = adj_phrase()
 
 renders_section = (f"""<section id="renders">
   <h2>3D flood renders (Blender)</h2>
-  <p>The modelled flood on 4 m terrain, rendered in Blender (Cycles) on Colab A100 GPUs. Vertical exaggeration 1.2×.</p>
+  <p>The modelled flood on 4 m terrain, rendered in Blender (Cycles) on a Colab L4 GPU. Vertical exaggeration 1.2×.</p>
   <div class="grid2">
   {media("blender_03", "Blender render of the modelled March 2026 flood in lower Mānoa", "23–24 March: model hours 28–46.")}
   {media("blender_08", "Blender render of the modelled August 2026 flood in lower Mānoa", "16 August: model hours 12–30.")}

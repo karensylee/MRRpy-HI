@@ -16,7 +16,7 @@
     <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026</p>
     <h1>2026 Mānoa Flood Model Results</h1>
     <p class="lede">The two largest 2026 storms in Mānoa and Pālolo, simulated with <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> from NOAA radar rain and 1 m lidar terrain, and checked against 5-minute USGS stream gauges.</p>
-    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
+    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a><a href="#renders">3D renders</a><a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
   </div>
 </header>
 
@@ -65,7 +65,14 @@
   <figure class="wide"><a href="assets/fig_flood_maps.png"><img src="assets/fig_flood_maps.png" alt="Peak flood depth maps for both storms with building footprints" loading="lazy" decoding="async"></a><figcaption>Peak modelled depth over lidar relief, with building footprints.</figcaption></figure>
 </section>
 
-
+<section id="renders">
+  <h2>3D flood renders (Blender)</h2>
+  <p>The modelled flood on 4 m terrain, rendered in Blender (Cycles) on a Colab L4 GPU. Vertical exaggeration 1.2×.</p>
+  <div class="grid2">
+  <figure><video src="assets/blender_03.mp4" poster="assets/blender_03.png" autoplay muted loop playsinline controls aria-label="Blender render of the modelled March 2026 flood in lower Mānoa"></video><figcaption>23–24 March: model hours 28–46.</figcaption></figure>
+  <figure><video src="assets/blender_08.mp4" poster="assets/blender_08.png" autoplay muted loop playsinline controls aria-label="Blender render of the modelled August 2026 flood in lower Mānoa"></video><figcaption>16 August: model hours 12–30.</figcaption></figure>
+  </div>
+</section>
 
 <section id="terrain">
   <h2>Lidar vs. 10 m DEM</h2>
