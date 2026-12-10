@@ -88,6 +88,7 @@ renders_section = (f"""<section id="renders">
   {media("blender_08", "Blender render of the modelled August 2026 flood in lower Mānoa", "16 August: model hours 12–30.")}
   </div>
 </section>""" if has("blender_03.mp4") or has("blender_08.mp4") else "")
+renders_nav = '<a href="#renders">3D renders</a>' if renders_section else ""
 
 layers = json.loads((A / "web" / "layers.json").read_text()) if has("web/layers.json") else {}
 
@@ -109,7 +110,7 @@ page = f"""<!DOCTYPE html>
     <p class="kicker">Mānoa Valley, Oʻahu · March and August 2026</p>
     <h1>2026 Mānoa Flood Model Results</h1>
     <p class="lede">The two largest 2026 storms in Mānoa and Pālolo, simulated with <a href="https://github.com/SauravBhattarai19/MRRpy">MRRpy</a> from NOAA radar rain and 1 m lidar terrain, and checked against 5-minute USGS stream gauges.</p>
-    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a>{"<a href=\"#renders\">3D renders</a>" if renders_section else ""}<a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
+    <nav class="toc"><a href="#storms">Storms</a><a href="#model">Model</a><a href="#hydrographs">Hydrographs</a><a href="#map">Flood map</a>{renders_nav}<a href="#terrain">Terrain</a><a href="#sensitivity">Sensitivity</a><a href="#reproduce">Reproduce</a></nav>
   </div>
 </header>
 
